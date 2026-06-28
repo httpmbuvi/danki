@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Dankit-Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="index.html">
+                <span style="color: var(--primary-color)">Dankit</span>-Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="clients.html">Clients</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tutorials.html">Tutorials</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-3">
+                        <button id="themeToggle" class="btn" title="Toggle Dark/Light Mode"></button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="py-5 mt-5 bg-light" style="background: var(--nav-bg) !important;">
+        <div class="container py-5 text-center reveal active">
+            <h1 class="fw-bold">Get In Touch</h1>
+            <p class="text-muted">We'd love to hear from you. Reach out to discuss your next project.</p>
+        </div>
+    </section>
+
+    <!-- Contact Info & Form -->
+    <section class="py-5">
+        <div class="container py-4 reveal">
+            <div class="row g-5">
+                <!-- Info -->
+                <div class="col-md-5">
+                    <div class="glass p-5 h-100">
+                        <h3 class="fw-bold mb-4">Contact Information</h3>
+                        
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width:50px; height:50px;">
+                                <i class="bi bi-geo-alt fs-4"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0 fw-bold">Office Address</h6>
+                                <p class="text-muted mb-0">123 Tech Street, NY 10001</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width:50px; height:50px;">
+                                <i class="bi bi-whatsapp fs-4"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0 fw-bold">WhatsApp / Phone</h6>
+                                <p class="text-muted mb-0">+123 456 7890</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center mb-5">
+                            <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center" style="width:50px; height:50px;">
+                                <i class="bi bi-envelope fs-4"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0 fw-bold">Email Address</h6>
+                                <p class="text-muted mb-0">info@dankit-pro.com</p>
+                            </div>
+                        </div>
+
+                        <h5 class="fw-bold mb-3">Connect With Us</h5>
+                        <div class="d-flex gap-3">
+                            <a href="#" class="btn btn-outline-secondary rounded-circle"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="btn btn-outline-secondary rounded-circle"><i class="bi bi-twitter"></i></a>
+                            <a href="#" class="btn btn-outline-secondary rounded-circle"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="btn btn-outline-secondary rounded-circle"><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="col-md-7">
+                    <div class="glass p-5 h-100">
+                        <h3 class="fw-bold mb-4">Send a Message</h3>
+                        <div id="formMessage"></div>
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control bg-transparent" style="border-color: var(--glass-border); color: var(--text-color);" id="name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control bg-transparent" style="border-color: var(--glass-border); color: var(--text-color);" id="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone (Optional)</label>
+                                    <input type="text" class="form-control bg-transparent" style="border-color: var(--glass-border); color: var(--text-color);" id="phone">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Subject</label>
+                                    <input type="text" class="form-control bg-transparent" style="border-color: var(--glass-border); color: var(--text-color);" id="subject">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Message</label>
+                                    <textarea class="form-control bg-transparent" style="border-color: var(--glass-border); color: var(--text-color);" id="message" rows="5" required></textarea>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-premium w-100" id="submitBtn">Send Message <i class="bi bi-send ms-2"></i></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 mt-5" style="background: var(--nav-bg); border-top: 1px solid var(--glass-border);">
+        <div class="container">
+            <div class="text-center">
+                <p class="text-muted mb-0">&copy; 2026 Dankit-Pro. All rights reserved. | <a href="admin/login.html" class="text-muted text-decoration-none fw-bold">Admin Login</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const msgDiv = document.getElementById('formMessage');
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Sending...';
+            btn.disabled = true;
+
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            fetch('api/contact.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(res => {
+                if(res.success) {
+                    msgDiv.innerHTML = `<div class="alert alert-success">${res.message}</div>`;
+                    this.reset();
+                } else {
+                    msgDiv.innerHTML = `<div class="alert alert-danger">${res.error}</div>`;
+                }
+            })
+            .catch(() => {
+                msgDiv.innerHTML = `<div class="alert alert-danger">An error occurred. Please try again.</div>`;
+            })
+            .finally(() => {
+                btn.innerHTML = 'Send Message <i class="bi bi-send ms-2"></i>';
+                btn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
+
+

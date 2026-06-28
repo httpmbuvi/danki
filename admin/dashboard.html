@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Dankit-Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.5/dist/sweetalert2.min.css" rel="stylesheet">
+    <link href="css/admin-style.css" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Dynamic Layout Containers -->
+    <div id="layout-sidebar"></div>
+    <div class="main-content">
+        <div id="layout-topnav"></div>
+
+        <!-- Page Content -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold m-0">Dashboard Overview</h2>
+            <button class="btn btn-primary rounded-pill shadow-sm"><i class="fa-solid fa-download me-2"></i>Generate Report</button>
+        </div>
+
+        <div class="row g-4 mb-4" id="statsContainer">
+            <div class="col-12 text-center text-muted"><i class="fa-solid fa-spinner fa-spin fs-4"></i> Loading stats...</div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-4">Traffic & Activity (Mock Data)</h5>
+                        <canvas id="mainChart" height="100"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-4">Recent Logins</h5>
+                        <ul class="list-group list-group-flush" id="recentLogins">
+                            <!-- Injected via JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.5/dist/sweetalert2.all.min.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Wait a tiny bit for auth to clear
+            setTimeout(async () => {
+                const res = await fetch('api/dashboard_api.php?action=stats');
+                if(res.ok) {
+                    const data = await res.json();
+                    const s = data.stats;
+                    
+                    document.getElementById('statsContainer').innerHTML = `
+                        <div class="col-xl-3 col-sm-6">
+                            <div class="card h-100 border-start border-4 border-primary">
+                                <div class="card-body d-flex justify-content-between align-items-center">
+                                    <div><h6 class="text-muted fw-bold mb-1">PROJECTS</h6><h2 class="fw-bold mb-0">${s.projects}</h2></div>
+                                    <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle"><i class="fa-solid fa-briefcase fs-4"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-sm-6">
+                            <div class="card h-100 border-start border-4 border-success">
+                                <div class="card-body d-flex justify-content-between align-items-center">
+                                    <div><h6 class="text-muted fw-bold mb-1">VIDEOS</h6><h2 class="fw-bold mb-0">${s.videos}</h2></div>
+                                    <div class="bg-success bg-opacity-10 text-success p-3 rounded-circle"><i class="fa-solid fa-video fs-4"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-sm-6">
+                            <div class="card h-100 border-start border-4 border-warning">
+                                <div class="card-body d-flex justify-content-between align-items-center">
+                                    <div><h6 class="text-muted fw-bold mb-1">MESSAGES</h6><h2 class="fw-bold mb-0">${s.messages}</h2></div>
+                                    <div class="bg-warning bg-opacity-10 text-warning p-3 rounded-circle"><i class="fa-solid fa-envelope fs-4"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-sm-6">
+                            <div class="card h-100 border-start border-4 border-info">
+                                <div class="card-body d-flex justify-content-between align-items-center">
+                                    <div><h6 class="text-muted fw-bold mb-1">STORAGE</h6><h2 class="fw-bold mb-0">${s.mediaMB} MB</h2></div>
+                                    <div class="bg-info bg-opacity-10 text-info p-3 rounded-circle"><i class="fa-solid fa-server fs-4"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    let loginsHTML = '';
+                    data.recent_logins.forEach(l => {
+                        loginsHTML += `<li class="list-group-item px-0 bg-transparent">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div><h6 class="mb-0 fw-bold">${l.username}</h6><small class="text-muted">IP: ${l.ip_address}</small></div>
+                                <small class="text-muted">${l.login_time}</small>
+                            </div>
+                        </li>`;
+                    });
+                    document.getElementById('recentLogins').innerHTML = loginsHTML || '<p class="text-muted">No logins</p>';
+                }
+            }, 300);
+
+            // Chart
+            const ctx = document.getElementById('mainChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{ label: 'Visitors', data: [120, 190, 150, 220, 180, 250], borderColor: '#0d6efd', backgroundColor: 'rgba(13, 110, 253, 0.1)', fill: true, tension: 0.4 }]
+                },
+                options: { responsive: true, plugins: { legend: { display: false } } }
+            });
+        });
+    </script>
+</body>
+</html>
